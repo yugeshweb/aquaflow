@@ -202,7 +202,8 @@ This project is provided as-is for personal and educational use.
 
 For questions or contributions, connect with the developer:
 - **LinkedIn:** [Yugesh](https://www.linkedin.com/in/yugeshweb)
-
+- **Blog:** [Link](https://dev.to/yugeshweb/smart-water-pump-controller-using-esp32-and-firebase-iot-project-3flj)
+- **Website:** [Link](https://aqua.cozvox.com/)
 ---
 
 **Last Updated:** 2025
