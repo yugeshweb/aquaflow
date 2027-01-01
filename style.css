@@ -108,6 +108,40 @@ button.active {
   color: #fff; 
 }
 
+button:disabled { 
+  opacity: 0.5; 
+  cursor: not-allowed; 
+}
+
+#authBtn { 
+  margin-top: 10px; 
+}
+
+#loginDialog { 
+  margin: auto; 
+  padding: 24px; 
+  border: none; 
+  border-radius: 20px; 
+}
+
+#loginDialog label { 
+  display: block; 
+  margin-bottom: 12px; 
+}
+
+#loginDialog input { 
+  display: block; 
+  width: 240px; 
+  padding: 8px 12px; 
+  border: 1px solid #999; 
+  border-radius: 10px; 
+}
+
+#loginError { 
+  min-height: 24px; 
+  color: #c92a2a; 
+}
+
 .sensor-status { 
   display: flex; 
   gap: 15px; 

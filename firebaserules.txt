@@ -1,22 +1,20 @@
 {
   "rules": {
     ".read": true,
-    ".write": true,
-    "data": {
-      ".read": true,
-      ".write": true
-    },
     "pump": {
-      ".read": true,
-      ".write": true
+      ".write": "auth != null && auth.uid === 'YOUR_USER_UID'",
+      ".validate": "newData.isString() && newData.val().matches(/^(ON|OFF|AUTO)$/)"
     },
     "flow1": {
-      ".read": true,
-      ".write": true
+      ".write": "auth != null && auth.uid === 'YOUR_USER_UID'",
+      ".validate": "newData.isNumber()"
     },
     "flow2": {
-      ".read": true,
-      ".write": true
+      ".write": "auth != null && auth.uid === 'YOUR_USER_UID'",
+      ".validate": "newData.isNumber()"
+    },
+    "data": {
+      ".write": "auth != null && auth.uid === 'YOUR_USER_UID'"
     }
   }
 }

@@ -1,5 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
 import { getDatabase, ref, onValue, set, get } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
 
 // Replace these values with your own Firebase credentials
 const firebaseConfig = {
@@ -14,6 +15,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
+const auth = getAuth(app);
 
 const flow1Ref = ref(db, "flow1");
 const flow2Ref = ref(db, "flow2");
@@ -38,14 +40,50 @@ loadData();
 
 // Save permanent data
 function saveData() {
+  if (!auth.currentUser) return;
   set(dataRef, { totalLiters, totalPrice, lastFlow1, lastFlow2 });
 }
 
 const onBtn = document.getElementById("onBtn");
 const offBtn = document.getElementById("offBtn");
+const resetBtn = document.getElementById("resetBtn");
+const authBtn = document.getElementById("authBtn");
+const loginDialog = document.getElementById("loginDialog");
+const loginForm = document.getElementById("loginForm");
+const loginError = document.getElementById("loginError");
 
-window.setPump = (state) => {
-  set(pumpRef, state);
+// Only a signed-in user can control the pump
+onAuthStateChanged(auth, user => {
+  onBtn.disabled = offBtn.disabled = resetBtn.disabled = !user;
+  authBtn.innerText = user ? "Sign out" : "Sign in";
+});
+
+authBtn.addEventListener('click', () => {
+  if (auth.currentUser) signOut(auth);
+  else loginDialog.showModal();
+});
+
+document.getElementById("cancelBtn").addEventListener('click', () => loginDialog.close());
+
+loginForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  loginError.innerText = "";
+  try {
+    await signInWithEmailAndPassword(auth, loginForm.email.value, loginForm.password.value);
+    loginForm.reset();
+    loginDialog.close();
+  } catch {
+    loginError.innerText = "Wrong email or password";
+  }
+});
+
+window.setPump = async (state) => {
+  try {
+    await set(pumpRef, state);
+  } catch {
+    alert("This account can't control the pump");
+    return;
+  }
   onBtn.classList.toggle('active', state === 'ON');
   offBtn.classList.toggle('active', state === 'OFF');
 };
@@ -85,7 +123,7 @@ onValue(flow2Ref, snap => {
   }
 });
 
-document.getElementById("resetBtn").addEventListener('click', () => {
+resetBtn.addEventListener('click', () => {
   totalLiters = 0;
   totalPrice = 0;
   lastFlow1 = 0;
