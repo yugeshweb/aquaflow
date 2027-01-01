@@ -88,7 +88,8 @@ Connect components according to the pin configuration:
        ├── lastFlow1 (number)
        └── lastFlow2 (number)
    ```
-4. Update your Firebase security rules with the provided `firebaserules.txt`
+4. In Authentication, enable Email/Password sign-in and add one user. Use the same email and password in the Arduino code and to sign in on the dashboard
+5. Paste `firebaserules.txt` into your Realtime Database rules and replace every `YOUR_USER_UID` with that user's UID
 
 ### 4. Web Dashboard Setup
 
@@ -112,7 +113,7 @@ Connect components according to the pin configuration:
 
 ### Dashboard Controls
 
-- **Motor Control Section:** Click ON/OFF buttons to control the pump remotely
+- **Motor Control Section:** Sign in, then click ON/OFF to control the pump remotely
 - **Sensor Status:** Green indicators show active flow in each sensor
 - **Water Usage Cards:** Display current, weekly, and monthly consumption with cost calculations
 - **Sensor Flow:** Real-time flow rates in ml/sec for each sensor
@@ -175,14 +176,13 @@ const isNormal = Math.abs(lastF1 - lastF2) < 0.05; // Change 0.05 to desired thr
 |-------|----------|
 | ESP32 won't connect to WiFi | Verify SSID/password are correct; check WiFi signal strength |
 | Flow sensors not reading | Verify GPIO pins; check sensor polarity; ensure proper pull-up configuration |
-| Firebase connection fails | Confirm API key and database URL; check Firebase security rules allow read/write |
+| Firebase connection fails | Confirm API key and database URL; check the UID in your Firebase rules matches your user |
 | Dashboard shows no data | Verify Firebase credentials in script.js; check browser console for errors; ensure ESP32 is online |
 | Relay not responding | Check active LOW configuration; verify GPIO 23 connection; test relay with simple LED sketch |
 
 ## Security Notes
 
-- Current Firebase rules allow open read/write access for development
-- **Production Deployment:** Implement proper authentication and restrict database access
+- Anyone can view the readings, but only your user can control the pump or write data
 - Keep Firebase credentials secure; never commit them to public repositories
 - Consider using environment variables for sensitive configuration
 
@@ -190,7 +190,6 @@ const isNormal = Math.abs(lastF1 - lastF2) < 0.05; // Change 0.05 to desired thr
 
 - Current AUTO mode requires custom implementation
 - Web dashboard uses in-memory storage; data persists in Firebase only
-- No user authentication on dashboard (development setup)
 - Leakage detection is threshold-based; advanced ML models could improve accuracy
 - Consider adding historical data visualization and alerts
 
